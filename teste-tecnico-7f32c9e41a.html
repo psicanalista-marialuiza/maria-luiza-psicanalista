@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Teste técnico temporário</title>
+<style>body{font:16px/1.6 system-ui,sans-serif;background:#f5ede6;color:#655550;padding:24px;margin:0}main{max-width:540px;margin:9vh auto;padding:32px;background:#fffaf6;border:1px solid #d9c7c3;border-radius:12px}h1{font-size:28px;line-height:1.2;color:#763e4b;margin:0 0 20px}button{background:#763e4b;color:#fffaf6;font:inherit;font-weight:600;border:0;padding:14px 20px;border-radius:6px;cursor:pointer}button:disabled{opacity:.65;cursor:default}button:focus-visible{outline:3px solid #763e4b;outline-offset:4px}#status{margin-top:20px;padding:12px;border:1px solid #d9c7c3;border-radius:6px}</style>
+</head>
+<body>
+<main>
+<h1>Teste técnico temporário</h1>
+<p>Esta página é destinada exclusivamente à verificação de uma configuração de medição pela responsável pelo site. Não contém formulário nem dados de atendimento.</p>
+<p>Ao clicar no botão abaixo, o código de medição do Google será carregado e um evento de diagnóstico será solicitado. O Google pode receber dados técnicos da conexão e da navegação durante o teste. Não clique se você não for a responsável pelo teste.</p>
+<button id="start" type="button">Ativar e enviar evento de teste</button>
+<p id="status" role="status" aria-live="polite">Aguardando. Nenhum código de medição do Google foi carregado por esta página.</p>
+<p>Não informe dados pessoais. Após o teste, feche esta página.</p>
+</main>
+<script>
+(()=> {
+ const button=document.getElementById('start'), status=document.getElementById('status');
+ button.addEventListener('click',()=>{
+  button.disabled=true;
+  status.textContent='Carregando a tag de teste…';
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){window.dataLayer.push(arguments)};
+  gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('set',{allow_google_signals:false,allow_ad_personalization_signals:false,send_page_view:false,page_referrer:''});
+  gtag('consent','update',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});
+  gtag('js',new Date());
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.src='https://www.googletagmanager.com/gtm.js?id=GTM-M4X8GRMW';
+  tag.onload=()=>{
+   gtag('event','diagnostic_test',{send_to:'G-5C24C92DYS',debug_mode:true});
+   status.textContent='Tag carregada. Evento diagnostic_test solicitado. Confirme o recebimento no Google Analytics.';
+  };
+  tag.onerror=()=>{status.textContent='Não foi possível carregar a tag. Verifique sua conexão ou bloqueadores e recarregue a página.';};
+  document.head.appendChild(tag);
+ },{once:true});
+})();
+</script>
+</body>
+</html>
