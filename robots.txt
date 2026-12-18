@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://psicanalistamarialuiza.com.br/sitemap.xml
